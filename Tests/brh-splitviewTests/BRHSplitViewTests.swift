@@ -195,6 +195,39 @@ import Testing
     await store.receive(.delegate(.stateChanged(panesVisible: .secondary, position: 0.5)))
   }
 
+  @Test("accessibility adjust moves divider within draggable range")
+  func accessibilityAdjust() async throws {
+    let span = 100.0
+    let config = SplitViewConfiguration(
+      orientation: .horizontal,
+      draggableRange: .normalized(0.3...0.6),
+      dragToHidePanes: .both, doubleClickToClose: .none, visibleDividerSpan: 4.0
+    )
+    let step = SplitViewFeature.accessibilityStep
+    let store = TestStore(initialState: SplitViewFeature.State()) { SplitViewFeature() }
+    await store.send(.accessibilityAdjust(config: config, span: span, increment: true)) {
+      $0.position = 0.5 + step
+    }
+    await store.receive(.delegate(.stateChanged(panesVisible: .both, position: 0.5 + step)))
+    // Clamped to the upper bound and never hides a pane, even though `dragToHidePanes` allows it.
+    await store.send(.accessibilityAdjust(config: config, span: span, increment: true)) {
+      $0.position = 0.6
+    }
+    await store.receive(.delegate(.stateChanged(panesVisible: .both, position: 0.6)))
+    await store.send(.accessibilityAdjust(config: config, span: span, increment: true))
+    await store.send(.accessibilityAdjust(config: config, span: span, increment: false)) {
+      $0.position = 0.6 - step
+    }
+    await store.receive(.delegate(.stateChanged(panesVisible: .both, position: 0.6 - step)))
+  }
+
+  @Test("accessibility adjust ignored when a pane is hidden")
+  func accessibilityAdjustIgnoredWhenCollapsed() async throws {
+    let config = SplitViewConfiguration(orientation: .vertical)
+    let store = TestStore(initialState: SplitViewFeature.State(panesVisible: .primary)) { SplitViewFeature() }
+    await store.send(.accessibilityAdjust(config: config, span: 100.0, increment: true))
+  }
+
 #if os(iOS)
 
   @Test func horizontalPreview() throws {

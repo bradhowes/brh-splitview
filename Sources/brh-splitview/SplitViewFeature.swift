@@ -40,6 +40,9 @@ public struct SplitViewFeature {
   }
 
   public enum Action: Equatable {
+    /// VoiceOver adjust action (swipe up/down) on the divider. `increment` moves the divider toward the
+    /// right/bottom, otherwise toward the left/top.
+    case accessibilityAdjust(config: SplitViewConfiguration, span: Double, increment: Bool)
     case delegate(Delegate)
     case doubleClicked(config: SplitViewConfiguration)
     case dragOnChanged(dragState: DragState)
@@ -56,6 +59,8 @@ public struct SplitViewFeature {
   public var body: some ReducerOf<Self> {
     Reduce { state, action in
       switch action {
+      case let .accessibilityAdjust(config, span, increment):
+        return accessibilityAdjust(&state, config: config, span: span, increment: increment)
       case .delegate: return .none
       case let .doubleClicked(config): return doubleClicked(&state, config: config)
       case let .dragOnChanged(dragState): return dragOnChanged(&state, dragState: dragState)
@@ -67,6 +72,24 @@ public struct SplitViewFeature {
 }
 
 extension SplitViewFeature {
+
+  /// The normalized amount to move the divider for each VoiceOver adjust action.
+  public static let accessibilityStep: Double = 0.05
+
+  private func accessibilityAdjust(
+    _ state: inout State,
+    config: SplitViewConfiguration,
+    span: Double,
+    increment: Bool
+  ) -> Effect<Action> {
+    guard state.panesVisible.both else { return .none }
+    // Stay within the draggable range -- closing a pane is done via an explicit custom action instead.
+    let bounds = config.draggableRange.bounds(for: span)
+    let step = increment ? Self.accessibilityStep : -Self.accessibilityStep
+    let position = (state.position + step).clamped(to: bounds)
+    guard position != state.position else { return .none }
+    return updatePosition(&state, position: position, panes: .both)
+  }
 
   private func doubleClicked(_ state: inout State, config: SplitViewConfiguration) -> Effect<Action> {
     if config.doubleClickToClose.contains(.secondary) {
@@ -212,6 +235,7 @@ public struct SplitView<P, D, S>: View where P: View, D: View, S: View {
           .allowsHitTesting(panesVisible.secondary)
 
         dividerContent()
+          .dividerAccessibility(store: store, config: config, span: span)
           .position(dividerPt)
           .opacity(panesVisible.both ? 1 : 0)
           .allowsHitTesting(panesVisible.both)
@@ -239,6 +263,47 @@ extension SplitView {
       }
       .onEnded { _ in
         store.send(.dragOnEnded(dragState: .init(config: config, span: span, change: 0.0)))
+      }
+  }
+}
+
+extension View {
+
+  /**
+   Make the divider a single adjustable VoiceOver element. Swiping up/down moves the divider, and custom actions
+   close a pane when the configuration allows it via `dragToHidePanes` or `doubleClickToClose`.
+   */
+  fileprivate func dividerAccessibility(
+    store: StoreOf<SplitViewFeature>,
+    config: SplitViewConfiguration,
+    span: Double
+  ) -> some View {
+    let horizontal = config.orientation.horizontal
+    let primaryName = horizontal ? "left" : "top"
+    let secondaryName = horizontal ? "right" : "bottom"
+    let closable = config.dragToHidePanes.union(config.doubleClickToClose)
+    let percent = Int((store.position * 100).rounded())
+
+    return
+      self
+      .accessibilityElement(children: .ignore)
+      .accessibilityLabel(horizontal ? "Vertical split view divider" : "Horizontal split view divider")
+      .accessibilityValue("\(primaryName.capitalized) pane \(percent) percent")
+      .accessibilityHint("Swipe up or down to move the divider")
+      .accessibilityAdjustableAction { direction in
+        switch direction {
+        case .increment: store.send(.accessibilityAdjust(config: config, span: span, increment: true))
+        case .decrement: store.send(.accessibilityAdjust(config: config, span: span, increment: false))
+        @unknown default: break
+        }
+      }
+      .accessibilityActions {
+        if closable.primary {
+          Button("Close \(primaryName) pane") { store.send(.updatePanesVisibility(.secondary)) }
+        }
+        if closable.secondary {
+          Button("Close \(secondaryName) pane") { store.send(.updatePanesVisibility(.primary)) }
+        }
       }
   }
 }
