@@ -87,7 +87,7 @@ import Testing
       draggableRange: .normalized(0.3...0.6),
       dragToHidePanes: .none, doubleClickToClose: .none, visibleDividerSpan: 4.0
     )
-    let store = TestStore(initialState: SplitViewReducer.State()) { SplitViewReducer() }
+    let store = TestStore(initialState: SplitViewFeature.State()) { SplitViewFeature() }
     await store.send(.doubleClicked(config: config))
   }
 
@@ -102,7 +102,7 @@ import Testing
       draggableRange: .normalized(0.3...0.6),
       dragToHidePanes: .none, doubleClickToClose: run.doubleClickToClose, visibleDividerSpan: 4.0
     )
-    let store = TestStore(initialState: SplitViewReducer.State()) { SplitViewReducer() }
+    let store = TestStore(initialState: SplitViewFeature.State()) { SplitViewFeature() }
     await store.send(.doubleClicked(config: config)) {
       $0.panesVisible = run.expected
     }
@@ -117,7 +117,7 @@ import Testing
       draggableRange: .normalized(0.3...0.6),
       dragToHidePanes: .none, doubleClickToClose: .none, visibleDividerSpan: 4.0
     )
-    let store = TestStore(initialState: SplitViewReducer.State()) { SplitViewReducer() }
+    let store = TestStore(initialState: SplitViewFeature.State()) { SplitViewFeature() }
     await store.send(.dragOnChanged(dragState: .init(config: config, span: span, change: 0.0))) {
       $0.initialPosition = 50.0
       $0.lastPosition = 0.5
@@ -142,7 +142,7 @@ import Testing
       draggableRange: .normalized(0.3...0.6),
       dragToHidePanes: .secondary, doubleClickToClose: .none, visibleDividerSpan: 4.0
     )
-    let store = TestStore(initialState: SplitViewReducer.State()) { SplitViewReducer() }
+    let store = TestStore(initialState: SplitViewFeature.State()) { SplitViewFeature() }
     await store.send(.dragOnChanged(dragState: .init(config: config, span: span, change: 0.0))) {
       $0.initialPosition = 50.0
       $0.lastPosition = 0.5
@@ -173,7 +173,7 @@ import Testing
       draggableRange: .normalized(0.3...0.6),
       dragToHidePanes: .primary, doubleClickToClose: .none, visibleDividerSpan: 4.0
     )
-    let store = TestStore(initialState: SplitViewReducer.State()) { SplitViewReducer() }
+    let store = TestStore(initialState: SplitViewFeature.State()) { SplitViewFeature() }
     await store.send(.dragOnChanged(dragState: .init(config: config, span: span, change: 0.0))) {
       $0.initialPosition = 50.0
       $0.lastPosition = 0.5
@@ -212,7 +212,7 @@ import Testing
     let view = Group {
       SplitView(
         store: Store(initialState: .init(panesVisible: .primary)) {
-          SplitViewReducer()
+          SplitViewFeature()
         },
         primary: {
           Text("Hello")
@@ -240,7 +240,7 @@ import Testing
     let view = Group {
       SplitView(
         store: Store(initialState: .init(panesVisible: .secondary)) {
-          SplitViewReducer()
+          SplitViewFeature()
         },
         primary: {
           Text("Hello")
@@ -279,7 +279,7 @@ import Testing
     let view = Group {
       SplitView(
         store: Store(initialState: .init(panesVisible: .primary)) {
-          SplitViewReducer()
+          SplitViewFeature()
         },
         primary: {
           Text("Hello")
@@ -307,7 +307,7 @@ import Testing
     let view = Group {
       SplitView(
         store: Store(initialState: .init(panesVisible: .secondary)) {
-          SplitViewReducer()
+          SplitViewFeature()
         },
         primary: {
           Text("Hello")
@@ -340,7 +340,7 @@ import Testing
     )
 
     let store = Store(initialState: .init(panesVisible: .both)) {
-      SplitViewReducer()
+      SplitViewFeature()
     }
     let view = Group {
       SplitView(store: store,

@@ -5,16 +5,16 @@ import SwiftUI
 struct ContentView: View {
   var body: some View {
     DemoVSplit(
-      store: Store(initialState: .init()) { SplitViewReducer() },
-      inner: Store(initialState: .init()) { SplitViewReducer() }
+      store: Store(initialState: .init()) { SplitViewFeature() },
+      inner: Store(initialState: .init()) { SplitViewFeature() }
     )
   }
 }
 
 private struct DemoHSplit: View {
-  @State var store: StoreOf<SplitViewReducer>
+  @State var store: StoreOf<SplitViewFeature>
 
-  public init(store: StoreOf<SplitViewReducer>) {
+  public init(store: StoreOf<SplitViewFeature>) {
     self.store = store
   }
 
@@ -49,8 +49,8 @@ private struct DemoHSplit: View {
 }
 
 private struct DemoVSplit: View {
-  @State var store: StoreOf<SplitViewReducer>
-  let inner: StoreOf<SplitViewReducer>
+  @State var store: StoreOf<SplitViewFeature>
+  let inner: StoreOf<SplitViewFeature>
 
   public var body: some View {
     VStack {

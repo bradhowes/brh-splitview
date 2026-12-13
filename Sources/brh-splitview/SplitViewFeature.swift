@@ -3,8 +3,11 @@
 import ComposableArchitecture
 import SwiftUI
 
+@available(*, deprecated, renamed: "SplitViewFeature")
+public typealias SplitViewReducer = SplitViewFeature
+
 @Reducer
-public struct SplitViewReducer {
+public struct SplitViewFeature {
 
   @ObservableState
   public struct State: Equatable {
@@ -63,7 +66,7 @@ public struct SplitViewReducer {
   }
 }
 
-extension SplitViewReducer {
+extension SplitViewFeature {
 
   private func doubleClicked(_ state: inout State, config: SplitViewConfiguration) -> Effect<Action> {
     if config.doubleClickToClose.contains(.secondary) {
@@ -133,7 +136,7 @@ extension SplitViewReducer {
  gesture that will close/hide one of the views when allowed in the `constraints` settings.
  */
 public struct SplitView<P, D, S>: View where P: View, D: View, S: View {
-  private let store: StoreOf<SplitViewReducer>
+  private let store: StoreOf<SplitViewFeature>
   private let primaryContent: () -> P
   private let secondaryContent: () -> S
   private let dividerContent: () -> D
@@ -144,7 +147,7 @@ public struct SplitView<P, D, S>: View where P: View, D: View, S: View {
   private var highlightSide: SplitViewVisiblePanes { store.highlightPane }
 
   public init(
-    store: StoreOf<SplitViewReducer>,
+    store: StoreOf<SplitViewFeature>,
     @ViewBuilder primary: @escaping () -> P,
     @ViewBuilder divider: @escaping () -> D,
     @ViewBuilder secondary: @escaping () -> S
@@ -240,10 +243,12 @@ extension SplitView {
   }
 }
 
-private struct DemoHSplit: View {
-  @State var store: StoreOf<SplitViewReducer>
+#if DEBUG
 
-  public init(store: StoreOf<SplitViewReducer>) {
+private struct DemoHSplit: View {
+  @State var store: StoreOf<SplitViewFeature>
+
+  public init(store: StoreOf<SplitViewFeature>) {
     self.store = store
   }
 
@@ -278,8 +283,8 @@ private struct DemoHSplit: View {
 }
 
 private struct DemoVSplit: View {
-  @State var store: StoreOf<SplitViewReducer>
-  let inner: StoreOf<SplitViewReducer>
+  @State var store: StoreOf<SplitViewFeature>
+  let inner: StoreOf<SplitViewFeature>
 
   public var body: some View {
     VStack {
@@ -368,7 +373,7 @@ internal struct SplitViewPreviews {
   static var horizontal: some View {
     SplitView(
       store: Store(initialState: .init()) {
-        SplitViewReducer()
+        SplitViewFeature()
       },
       primary: {
         Text("Hello")
@@ -391,7 +396,7 @@ internal struct SplitViewPreviews {
   static var vertical: some View {
     SplitView(
       store: Store(initialState: .init()) {
-        SplitViewReducer()
+        SplitViewFeature()
       },
       primary: {
         Text("Hello")
@@ -412,8 +417,8 @@ internal struct SplitViewPreviews {
   @MainActor
   static var demo: some View {
     DemoVSplit(
-      store: Store(initialState: .init()) { SplitViewReducer() },
-      inner: Store(initialState: .init()) { SplitViewReducer() }
+      store: Store(initialState: .init()) { SplitViewFeature() },
+      inner: Store(initialState: .init()) { SplitViewFeature() }
     )
   }
 }
@@ -425,3 +430,5 @@ struct SplitView_Previews: PreviewProvider {
     SplitViewPreviews.demo
   }
 }
+
+#endif // DEBUG

@@ -646,6 +646,8 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.19.1;
 			};
+			traits = (
+			);
 		};
 /* End XCRemoteSwiftPackageReference section */
 
