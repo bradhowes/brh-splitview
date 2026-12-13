@@ -5,9 +5,6 @@
  and `secondary` is the other one. There are aliases for `left`, `right`, `top`, and `bottom` and
  definitions for `none` and `both`.
  */
-@available(*, deprecated, renamed: "SplitViewVisiblePanes")
-public typealias SplitViewPanes = SplitViewVisiblePanes
-
 public struct SplitViewVisiblePanes: OptionSet, Sendable, Equatable {
   public let rawValue: Int
 
@@ -44,3 +41,6 @@ public struct SplitViewVisiblePanes: OptionSet, Sendable, Equatable {
   /// @returns `true` if both panes are visible
   public var both: Bool { primary && secondary }
 }
+
+@available(*, deprecated, renamed: "SplitViewVisiblePanes")
+public typealias SplitViewPanes = SplitViewVisiblePanes
