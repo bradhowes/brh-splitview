@@ -44,6 +44,9 @@ And below shows the app running on an iOS device:
 * Blurs the child view pane that will be closed.
 * Double-clicking on a divider can close a view as well.
 * State of child pane visibility is available for tracking and manipulation in the SplitView's TCA store.
+* VoiceOver support for divider movement and closing of a chile pane if allowed.
+
+> NOTE: when a child pane is closed, the divider disappears as well and is not seen by VoiceOver. You should provide a button to reveal the closed child.
 
 # Configuration
 
