@@ -12,14 +12,16 @@ env:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
+    - name: Clean Derived Data
+      run: |
+        rm -rf ~/Library/Developer/Xcode/DerivedData/*
+        rm -rf .DerivedData-iOS .DerivedData-macOS
     - name: Checkout
       uses: actions/checkout@v4
-    - name: Select Xcode Xcode_26.1.1
-      run: ls -l /Applications && sudo xcode-select -s /Applications/Xcode_26.1.1.app
-    - name: Skip macro validation
-      run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+    - name: Select Xcode
+      run: ls -l /Applications && sudo xcode-select -s /Applications/Xcode_27.2.app
     - name: Build, test, and code coverage
       run: make
     - name: Create Coverage Badge
@@ -27,7 +29,7 @@ jobs:
       with:
         auth: ${{ secrets.GIST_UPDATE }}
         gistID: 16c85b76b7ca6fa55902ac6661e3bfde
-        filename: AUv3Support-coverage.json
+        filename: brh-splitview--coverage.json
         label: Coverage
         message: ${{ env.PERCENTAGE }}
         color: success
