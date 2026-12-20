@@ -39,5 +39,7 @@ Packages/Package.resolved
 .version
 exportOptions.plist
 
-.build/
-.swiftpm/
+/.build/
+/.swiftpm/
+/.workspace/
+/coverage/

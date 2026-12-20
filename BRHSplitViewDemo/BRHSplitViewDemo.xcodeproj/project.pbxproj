@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BD40A86E2DBEE07400521B51 /* BRHSplitView in Frameworks */ = {isa = PBXBuildFile; productRef = BD40A86D2DBEE07400521B51 /* BRHSplitView */; };
+		BD77037230D893C200B884AA /* BRHSplitView in Frameworks */ = {isa = PBXBuildFile; productRef = BD77037130D893C200B884AA /* BRHSplitView */; };
 		BDCFBAE82DBD5F2F00606C7A /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = BDCFBAE72DBD5F2F00606C7A /* ComposableArchitecture */; };
 /* End PBXBuildFile section */
 
@@ -58,7 +58,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BDCFBAE82DBD5F2F00606C7A /* ComposableArchitecture in Frameworks */,
-				BD40A86E2DBEE07400521B51 /* BRHSplitView in Frameworks */,
+				BD77037230D893C200B884AA /* BRHSplitView in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -128,7 +128,7 @@
 			name = BRHSplitViewDemo;
 			packageProductDependencies = (
 				BDCFBAE72DBD5F2F00606C7A /* ComposableArchitecture */,
-				BD40A86D2DBEE07400521B51 /* BRHSplitView */,
+				BD77037130D893C200B884AA /* BRHSplitView */,
 			);
 			productName = BRHSplitViewDemo;
 			productReference = BDCFBAB32DBD5DBB00606C7A /* BRHSplitViewDemo.app */;
@@ -213,8 +213,8 @@
 			mainGroup = BDCFBAAA2DBD5DBB00606C7A;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				BDCFBAE32DBD5E5A00606C7A /* XCLocalSwiftPackageReference "../../../brh-splitview" */,
 				BDCFBAE62DBD5F2F00606C7A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
+				BD77037030D893C200B884AA /* XCLocalSwiftPackageReference "../../brh-splitview" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BDCFBAB42DBD5DBB00606C7A /* Products */;
@@ -632,9 +632,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		BDCFBAE32DBD5E5A00606C7A /* XCLocalSwiftPackageReference "../../../brh-splitview" */ = {
+		BD77037030D893C200B884AA /* XCLocalSwiftPackageReference "../../brh-splitview" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../brh-splitview";
+			relativePath = "../../brh-splitview";
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -652,9 +652,8 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		BD40A86D2DBEE07400521B51 /* BRHSplitView */ = {
+		BD77037130D893C200B884AA /* BRHSplitView */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = BDCFBAE32DBD5E5A00606C7A /* XCLocalSwiftPackageReference "../../../brh-splitview" */;
 			productName = BRHSplitView;
 		};
 		BDCFBAE72DBD5F2F00606C7A /* ComposableArchitecture */ = {
