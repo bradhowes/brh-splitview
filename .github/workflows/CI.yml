@@ -28,8 +28,8 @@ jobs:
       uses: schneegans/dynamic-badges-action@v1.7.0
       with:
         auth: ${{ secrets.GIST_UPDATE }}
-        gistID: 16c85b76b7ca6fa55902ac6661e3bfde
-        filename: brh-splitview--coverage.json
+        gistID: 946fab58e33f2961f6122e25a7480cdb
+        filename: brh-splitview-coverage.json
         label: Coverage
         message: ${{ env.PERCENTAGE }}
         color: success
